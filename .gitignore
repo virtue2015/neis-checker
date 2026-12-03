@@ -1,0 +1,9 @@
+CLAUDE.md
+tests/
+tools/
+*.bat
+*.command
+*.ps1
+*.ico
+README.txt
+backup_*/
