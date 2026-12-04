@@ -216,6 +216,10 @@
       </div>
     </div>
     <div class="flex gap-2">
+      <button id="openHelp" class="text-sm font-semibold px-3 py-2 rounded border border-[var(--note)] text-[var(--note)] hover:bg-[var(--note-bg)] transition-colors flex items-center gap-1.5">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        사용법
+      </button>
       <button id="openReference" class="text-sm font-semibold px-3 py-2 rounded border border-[var(--rule)] hover:border-[var(--brass)] hover:text-[var(--brass)] transition-colors flex items-center gap-1.5">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
         기재요령 참고자료
@@ -463,6 +467,66 @@
 <footer class="page-wrap mx-auto px-5 py-8 text-xs text-[var(--ink-soft)] leading-relaxed">
   이 도구는 외부 서버로 학생 데이터를 전송하지 않으며, 업로드한 파일과 입력한 텍스트는 브라우저 메모리 안에서만 처리됩니다(새로고침 시 소멸). 검사 기준은 2026학년도 학교생활기록부 기재요령 요약본을 바탕으로 하였으며, 자동 탐지는 참고용입니다. 실명·주소·AI 초안 활용 여부 등 자동으로 판단하기 어려운 항목은 상단 "기재요령 참고자료"를 확인하시고, 최종 판단은 반드시 소속 교육청·학교의 학업성적관리위원회 지침을 따라야 합니다.
 </footer>
+
+<!-- ============ HELP MODAL ============ -->
+<div id="helpModal" class="fixed inset-0 modal-mask hidden items-center justify-center z-50 p-4">
+  <div class="modal-box w-full max-w-2xl rounded shadow-xl max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--rule)]">
+      <span class="font-black text-base" style="color:var(--note)">사용법 안내</span>
+      <button id="closeHelp" class="text-[var(--ink-soft)] hover:text-[var(--ink)] text-xl leading-none">&times;</button>
+    </div>
+    <div class="overflow-y-auto px-5 py-4 text-sm leading-relaxed space-y-5" style="color:var(--ink)">
+
+      <section>
+        <h3 class="font-black mb-2" style="color:var(--note)">📌 이 프로그램이란?</h3>
+        <p>나이스(NEIS) 학교생활기록부 엑셀 파일을 업로드하면 <strong>글자수 초과 · 금지어 · 패턴 오류 · 복붙 의심</strong>을 자동으로 검사해 줍니다. 모든 처리는 이 브라우저 안에서만 이루어지며, 학생 정보는 서버로 전송되지 않습니다.</p>
+      </section>
+
+      <section>
+        <h3 class="font-black mb-2" style="color:var(--note)">① 창의적 체험활동 특기사항 검사</h3>
+        <p>나이스에서 내보낸 <strong>창체 엑셀 파일</strong>을 업로드합니다. 자율·동아리·진로·봉사 항목별로 글자수 초과 여부와 금지어를 검사합니다.</p>
+      </section>
+
+      <section>
+        <h3 class="font-black mb-2" style="color:var(--note)">② 행동특성 및 종합의견 검사</h3>
+        <p>행동특성 엑셀 파일을 업로드합니다. 글자수 초과·금지어·패턴 오류를 검사합니다.</p>
+      </section>
+
+      <section>
+        <h3 class="font-black mb-2" style="color:var(--note)">③ 과목별 세부능력 및 특기사항 검사</h3>
+        <p>업로드 창이 두 개입니다. 상황에 맞게 선택하세요:</p>
+        <ul class="list-disc pl-5 space-y-1 mt-1">
+          <li><strong style="color:var(--brass)">교과 선생님용</strong> — 담당 과목 파일을 직접 검사할 때. 2문장 이상 겹치면 복붙 의심으로 표시합니다.</li>
+          <li><strong style="color:var(--dup)">담임 선생님용</strong> — 우리 반 전체 파일을 취합해서 검사할 때. 정확히 두 학생 사이에서만 3문장 이상 겹칠 때 복붙 의심으로 표시하며, 여러 학생이 공통으로 쓴 일반적인 문장은 자동으로 제외합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-black mb-2" style="color:var(--note)">📊 결과 보는 법</h3>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><span class="px-1.5 py-0.5 rounded text-xs font-bold" style="background:var(--ok-bg);color:var(--ok)">정상</span> — 이상 없음</li>
+          <li><span class="px-1.5 py-0.5 rounded text-xs font-bold" style="background:var(--danger-bg);color:var(--danger)">글자수 초과</span> — 나이스 등록 시 잘릴 수 있음</li>
+          <li><span class="px-1.5 py-0.5 rounded text-xs font-bold" style="background:var(--warn-bg);color:var(--warn)">금지어</span> — 기재요령상 사용 불가 단어 포함</li>
+          <li><span class="px-1.5 py-0.5 rounded text-xs font-bold" style="background:var(--dup-bg);color:var(--dup)">복붙 의심</span> — 다른 학생과 동일 문장 다수 포함</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3 class="font-black mb-2" style="color:var(--note)">✉️ 담임 선생님용 — 요청문구 복사</h3>
+        <p>담임 선생님용으로 복붙 의심이 발견되면 결과 위쪽에 <strong>복붙 의심 쌍 목록</strong>이 나타납니다. <strong>[요청문구 복사]</strong> 버튼을 누르면 해당 교과 선생님께 보낼 수정 요청 문자/메시지가 클립보드에 복사됩니다.</p>
+      </section>
+
+      <section>
+        <h3 class="font-black mb-2" style="color:var(--note)">⚙️ 금지어 설정</h3>
+        <p>우상단 <strong>[금지어 설정]</strong> 버튼을 누르면 금지어 목록을 직접 추가·삭제할 수 있습니다. 설정은 이 브라우저에만 저장됩니다.</p>
+      </section>
+
+    </div>
+    <div class="px-5 py-3 border-t border-[var(--rule)] flex justify-end">
+      <button id="closeHelp2" class="px-4 py-2 rounded font-semibold text-sm" style="background:var(--note);color:#fff">닫기</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ SETTINGS MODAL ============ -->
 <div id="settingsModal" class="fixed inset-0 modal-mask hidden items-center justify-center z-50 p-4">
@@ -2078,6 +2142,17 @@ function renderSettings(){
     });
   });
 }
+
+// 도움말 모달
+(function(){
+  const modal = document.getElementById('helpModal');
+  const open  = ()=>{ modal.classList.remove('hidden'); modal.classList.add('flex'); };
+  const close = ()=>{ modal.classList.add('hidden'); modal.classList.remove('flex'); };
+  document.getElementById('openHelp').addEventListener('click', open);
+  document.getElementById('closeHelp').addEventListener('click', close);
+  document.getElementById('closeHelp2').addEventListener('click', close);
+  modal.addEventListener('click', e=>{ if(e.target===modal) close(); });
+})();
 
 document.getElementById('openSettings').addEventListener('click', ()=>{
   settingsModal.classList.remove('hidden');
