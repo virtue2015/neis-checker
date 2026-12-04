@@ -518,8 +518,7 @@
 
       <section>
         <h3 class="font-black mb-2" style="color:var(--note)">🎓 전공 불일치 검사</h3>
-        <p>엑셀 일괄 검사 탭에서 <strong>학생 전공 명렬표</strong>를 함께 업로드하면, 세부능력 특기사항에 기재된 내용이 해당 학생의 전공과 맞지 않는 경우를 자동으로 감지합니다.</p>
-        <p class="mt-1">예) 음악 전공 학생의 세특에 미술 관련 용어만 나올 경우 불일치로 표시됩니다. 명렬표는 <strong>학번·이름·전공</strong> 열이 포함된 엑셀 파일이면 됩니다.</p>
+        <p>엑셀 일괄 검사 탭에서 <strong>학생 전공 명렬표</strong>를 함께 업로드하면, 기재 내용이 해당 학생의 전공과 맞지 않는 경우를 자동으로 감지합니다.</p>
       </section>
 
       <section>
@@ -769,9 +768,6 @@ const PRESETS = {
   career:   { label:'진로활동',                           limit:1500, note:'' },
   subject:  { label:'교과 세부능력 및 특기사항(과세특)',      limit:1500, note:'공통과목은 1·2학기 합산 500자, 그 외 과목은 학기별 500자 기준입니다.' },
   behavior: { label:'행동특성 및 종합의견(행특)',            limit:900,  note:'2026학년도부터 500자(1,500B) → 300자(900B)로 축소되었습니다.' },
-  reading:  { label:'독서활동상황',                        limit:null, note:'글자수 제한이 없습니다. "책제목(저자)" 형식과 금지어만 검사하며, 대학명·기관명이 포함된 책 제목은 예외로 허용됩니다.' },
-  service:  { label:'봉사활동',                           limit:null, note:'봉사활동 특기사항은 별도 글자수 제한이 명시되어 있지 않습니다. 정성적 평가를 서술형처럼 길게 쓰지 않았는지, 지역명이 포함되지 않았는지 확인하세요(1일 최대 8시간 인정).' },
-  custom:   { label:'직접 입력(사용자 지정 한도)',            limit:1500, note:'' }
 };
 
 const READING_EXCLUDE_CATEGORY_KEYS = ['org_name','company','english','famous_person','person_user'];
